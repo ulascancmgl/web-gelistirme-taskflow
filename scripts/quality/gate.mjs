@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import {
   existsSync,
   lstatSync,
-  mkdirSync,
+  mkdtempSync,
   readdirSync,
   readFileSync,
   writeFileSync,
@@ -22,8 +22,7 @@ const option = (name, fallback) => {
 const root = resolve(option('--root', process.cwd()));
 const gates = new Set(option('--gates', '1,2,3,4').split(',').map(Number));
 const strict = argv.includes('--strict');
-const logDir = join(tmpdir(), 'quality-gate', basename(root));
-mkdirSync(logDir, { recursive: true });
+const logDir = mkdtempSync(join(tmpdir(), `quality-gate-${basename(root)}-`));
 
 const IGNORED = new Set([
   'node_modules',
@@ -221,11 +220,13 @@ function highSeverity(out) {
       for (const group of item.groups ?? []) {
         // Malware advisories carry no score and must never pass.
         const malware = group.ids.some(id => id.startsWith('MAL-'));
-        if (malware || Number(group.max_severity) >= 7)
+        const score = Number.parseFloat(group.max_severity);
+        // An advisory without a score is unknown risk, so it blocks as well.
+        if (malware || !Number.isFinite(score) || score >= 7)
           found.push(
             `${relative(root, result.source.path)}: ${item.package.name}@${
               item.package.version
-            } ${group.ids[0]} (${group.max_severity})`,
+            } ${group.ids[0]} (${group.max_severity || 'unscored'})`,
           );
       }
     }
@@ -286,6 +287,14 @@ function security() {
     run(3, 'secrets: uncommitted', 'gitleaks', [
       'git',
       '--pre-commit',
+      '--redact',
+      '--no-banner',
+      '.',
+    ]);
+    run(3, 'secrets: staged', 'gitleaks', [
+      'git',
+      '--pre-commit',
+      '--staged',
       '--redact',
       '--no-banner',
       '.',
