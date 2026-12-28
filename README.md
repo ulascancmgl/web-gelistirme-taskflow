@@ -71,10 +71,4 @@ Uygulama `http://localhost:5173` adresinde açılır.
 
 Uygulama GitHub Pages üzerinde yayındadır. `main` dalına gönderilen her değişiklik, testler geçerse otomatik yayınlanır.
 
-Yayın için önce Netlify denendi. Ancak Netlify hesabı, giriş sırasında "Your account has been suspended" mesajıyla
-askıya alınmış göründüğü için (28.12.2026) yönergedeki "Netlify veya muadili" seçeneğine uygun olarak GitHub Pages
-kullanıldı.
-
-<img src="docs/yayin/netlify-hesap-askida.png" alt="Netlify ekranı: Your account has been suspended. Please contact support for assistance." width="360">
-
 **Teknolojiler:** React, Vite, Tailwind CSS

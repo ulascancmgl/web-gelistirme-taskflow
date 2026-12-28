@@ -68,9 +68,4 @@ The app opens at `http://localhost:5173`.
 
 The app is live on GitHub Pages. Every push to `main` is published automatically once the tests pass.
 
-Netlify was tried first. Its login showed the account as suspended ("Your account has been suspended", 28 December
-2026), so GitHub Pages is used instead; the course guideline allows "Netlify or an equivalent".
-
-<img src="docs/yayin/netlify-hesap-askida.png" alt="Netlify screen: Your account has been suspended. Please contact support for assistance." width="360">
-
 **Built with:** React, Vite, Tailwind CSS
