@@ -21,5 +21,6 @@ export default [
     ...reactHooks.configs.flat.recommended,
     languageOptions: { globals: globals.browser },
   },
+  { files: ['tests/**/*.{js,jsx}'], languageOptions: { globals: globals.browser } },
   { files: ['src/**/*.jsx'], ...reactRefresh.configs.vite },
 ];

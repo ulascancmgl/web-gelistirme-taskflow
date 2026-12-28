@@ -4,15 +4,16 @@
  * @typedef {'pending' | 'in_progress' | 'completed'} TaskStatus
  * @typedef {'low' | 'medium' | 'high'} TaskPriority
  *
- * @typedef {object} Task
- * @property {string} id
- * @property {string} title 3-120 karakter
- * @property {string} description 1-2000 karakter
+ * Formdan gelen, kullanıcının düzenleyebildiği alanlar.
+ * @typedef {object} TaskInput
+ * @property {string} title
+ * @property {string} description
  * @property {TaskPriority} priority
  * @property {TaskStatus} status
  * @property {string | null} assignee
- * @property {string} createdAt ISO 8601, UTC
- * @property {string} updatedAt ISO 8601, UTC
+ *
+ * @typedef {TaskInput & { id: string, createdAt: string, updatedAt: string }} Task
+ * Tarihler ISO 8601 biçiminde ve UTC'dir.
  */
 
 /** Panodaki sütun sırası. @type {ReadonlyArray<{ value: TaskStatus, label: string }>} */
@@ -21,3 +22,16 @@ export const TASK_STATUSES = Object.freeze([
   { value: 'in_progress', label: 'Devam ediyor' },
   { value: 'completed', label: 'Tamamlandı' },
 ]);
+
+/** Önemliden önemsize. @type {ReadonlyArray<{ value: TaskPriority, label: string }>} */
+export const TASK_PRIORITIES = Object.freeze([
+  { value: 'high', label: 'Yüksek' },
+  { value: 'medium', label: 'Orta' },
+  { value: 'low', label: 'Düşük' },
+]);
+
+export const TASK_LIMITS = Object.freeze({
+  title: { min: 3, max: 120 },
+  description: { min: 1, max: 2000 },
+  assignee: { max: 80 },
+});
