@@ -4,6 +4,7 @@ import { normalizeTaskInput, validateTaskInput } from '../utils/taskValidation.j
 import Button from './Button.jsx';
 import FormField from './FormField.jsx';
 import Options from './Options.jsx';
+import Select from './Select.jsx';
 
 const EMPTY = { title: '', description: '', priority: 'medium', status: 'pending', assignee: '' };
 
@@ -53,10 +54,10 @@ export default function TaskForm({ task, onSubmit, onCancel }) {
         required
       />
       <div className="grid gap-4 sm:grid-cols-2">
-        <FormField as="select" label="Öncelik" name="priority" defaultValue={initial.priority} error={errors.priority}>
+        <FormField as={Select} label="Öncelik" name="priority" defaultValue={initial.priority} error={errors.priority}>
           <Options items={TASK_PRIORITIES} />
         </FormField>
-        <FormField as="select" label="Durum" name="status" defaultValue={initial.status} error={errors.status}>
+        <FormField as={Select} label="Durum" name="status" defaultValue={initial.status} error={errors.status}>
           <Options items={TASK_STATUSES} />
         </FormField>
       </div>

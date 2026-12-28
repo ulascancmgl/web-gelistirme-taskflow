@@ -1,6 +1,7 @@
 import { TASK_PRIORITIES, TASK_STATUSES } from '../interfaces/task.js';
 import { statusControlId } from '../utils/controlIds.js';
 import Options from './Options.jsx';
+import Select from './Select.jsx';
 
 const PRIORITY_STYLES = {
   high: 'bg-red-950 text-red-200',
@@ -35,15 +36,15 @@ export default function TaskCard({ task, onStatusChange, onEdit, onDelete }) {
         {task.assignee ?? 'Atanmamış'} · <time dateTime={task.createdAt}>{dateFormat.format(new Date(task.createdAt))}</time>
       </p>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <select
+        <Select
           id={statusControlId(task.id)}
           aria-label={`Durum: ${task.title}`}
           value={task.status}
           onChange={event => onStatusChange(task, event.target.value)}
-          className="rounded border border-line bg-panel px-2 py-1 text-sm"
+          className="rounded-lg border border-line bg-panel px-3 py-1.5 text-sm hover:border-muted"
         >
           <Options items={TASK_STATUSES} />
-        </select>
+        </Select>
         <div className="flex gap-1">
           <button type="button" aria-label={`Düzenle: ${task.title}`} onClick={() => onEdit(task)} className={ACTION}>
             Düzenle

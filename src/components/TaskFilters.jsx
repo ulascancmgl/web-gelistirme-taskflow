@@ -1,5 +1,6 @@
 import { TASK_PRIORITIES } from '../interfaces/task.js';
 import Options from './Options.jsx';
+import Select from './Select.jsx';
 
 const CONTROL = 'rounded-lg border border-line bg-panel px-3 py-2 text-sm';
 
@@ -11,24 +12,24 @@ const CONTROL = 'rounded-lg border border-line bg-panel px-3 py-2 text-sm';
  */
 export default function TaskFilters({ filters, onChange }) {
   return (
-    <search className="flex flex-1 flex-wrap gap-3">
+    <search className="contents sm:flex sm:flex-1 sm:gap-3">
       <input
         type="search"
         aria-label="Görevlerde ara"
         placeholder="Başlık, açıklama veya kişi ara"
         value={filters.keyword}
         onChange={event => onChange({ ...filters, keyword: event.target.value })}
-        className={`${CONTROL} min-w-48 flex-1 sm:max-w-xs`}
+        className={`${CONTROL} basis-full hover:border-muted sm:max-w-xs sm:flex-1`}
       />
-      <select
+      <Select
         aria-label="Önceliğe göre filtrele"
         value={filters.priority}
         onChange={event => onChange({ ...filters, priority: event.target.value })}
-        className={CONTROL}
+        className={`${CONTROL} flex-1 hover:border-muted sm:flex-none`}
       >
         <option value="">Tüm öncelikler</option>
         <Options items={TASK_PRIORITIES} />
-      </select>
+      </Select>
     </search>
   );
 }
