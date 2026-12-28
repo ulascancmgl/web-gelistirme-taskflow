@@ -3,17 +3,21 @@ import Button from '../components/Button.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Modal from '../components/Modal.jsx';
 import TaskColumn from '../components/TaskColumn.jsx';
+import TaskFilters from '../components/TaskFilters.jsx';
 import TaskForm from '../components/TaskForm.jsx';
 import { useTasks } from '../hooks/useTasks.js';
 import { TASK_STATUSES } from '../interfaces/task.js';
 import { ADD_BUTTON_ID, statusControlId } from '../utils/controlIds.js';
-import { sortTasks } from '../utils/taskQuery.js';
+import { filterTasks, sortTasks } from '../utils/taskQuery.js';
+
+const NO_FILTERS = { keyword: '', priority: '' };
 
 /** @param {{ store: ReturnType<typeof import('../services/taskStore.js').createTaskStore> }} props */
 export default function BoardPage({ store }) {
   const { tasks, error } = useTasks(store);
   /** @type {[null | { type: 'add' } | { type: 'edit' | 'delete', task: import('../interfaces/task.js').Task }, Function]} */
   const [dialog, setDialog] = useState(null);
+  const [filters, setFilters] = useState(NO_FILTERS);
   const [notice, setNotice] = useState('');
   const focusId = useRef(null);
 
@@ -37,7 +41,11 @@ export default function BoardPage({ store }) {
 
   function handleSubmit(input) {
     if (dialog.type === 'add') {
-      if (store.add(input)) saved(`Görev eklendi: ${input.title}`);
+      if (store.add(input)) {
+        // Yeni görev, açık bir filtre yüzünden gizli kalmasın.
+        setFilters(NO_FILTERS);
+        saved(`Görev eklendi: ${input.title}`);
+      }
     } else if (store.update(dialog.task.id, input)) {
       saved(`Görev güncellendi: ${input.title}`, statusControlId(dialog.task.id));
     }
@@ -55,15 +63,25 @@ export default function BoardPage({ store }) {
   }
 
   const closeDialog = () => setDialog(null);
-  const sorted = sortTasks(tasks);
+  const visible = sortTasks(filterTasks(tasks, filters));
+  const isFiltered = filters.keyword.trim() !== '' || filters.priority !== '';
 
   return (
     <>
-      <div className="mb-6 flex items-center justify-between gap-4">
-        <p className="text-sm text-muted">Toplam {tasks.length} görev</p>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <TaskFilters filters={filters} onChange={setFilters} />
         <Button id={ADD_BUTTON_ID} variant="primary" onClick={() => openDialog({ type: 'add' })}>
           Yeni görev
         </Button>
+      </div>
+
+      <div className="mb-6 flex min-h-5 items-center gap-3 text-sm text-muted">
+        <p>{isFiltered ? `${tasks.length} görevden ${visible.length} tanesi gösteriliyor` : `Toplam ${tasks.length} görev`}</p>
+        {isFiltered && (
+          <button type="button" onClick={() => setFilters(NO_FILTERS)} className="cursor-pointer underline">
+            Filtreleri temizle
+          </button>
+        )}
       </div>
 
       <p role="status" className="sr-only">
@@ -76,7 +94,8 @@ export default function BoardPage({ store }) {
           <TaskColumn
             key={value}
             title={label}
-            tasks={sorted.filter(task => task.status === value)}
+            tasks={visible.filter(task => task.status === value)}
+            emptyText={isFiltered ? 'Filtreye uyan görev yok.' : 'Bu sütunda görev yok.'}
             onStatusChange={handleStatusChange}
             onEdit={task => openDialog({ type: 'edit', task })}
             onDelete={task => openDialog({ type: 'delete', task })}

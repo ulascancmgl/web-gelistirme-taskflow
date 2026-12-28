@@ -3,9 +3,9 @@ import TaskCard from './TaskCard.jsx';
 
 /**
  * Kart olayları (`onStatusChange`, `onEdit`, `onDelete`) olduğu gibi karta aktarılır.
- * @param {{ title: string, tasks: import('../interfaces/task.js').Task[] }} props
+ * @param {{ title: string, tasks: import('../interfaces/task.js').Task[], emptyText: string }} props
  */
-export default function TaskColumn({ title, tasks, ...cardEvents }) {
+export default function TaskColumn({ title, tasks, emptyText, ...cardEvents }) {
   const headingId = useId();
 
   return (
@@ -20,7 +20,7 @@ export default function TaskColumn({ title, tasks, ...cardEvents }) {
         </span>
       </div>
       {tasks.length === 0 ? (
-        <p className="py-8 text-center text-sm text-muted">Bu sütunda görev yok.</p>
+        <p className="py-8 text-center text-sm text-muted">{emptyText}</p>
       ) : (
         <ul className="space-y-3">
           {tasks.map(task => (

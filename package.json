@@ -1,6 +1,6 @@
 {
   "name": "web-gelistirme-taskflow",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "TaskFlow Panel: a task board built with React and Tailwind CSS that keeps its data in LocalStorage.",
   "private": true,
   "type": "module",

@@ -84,3 +84,26 @@ test('sütunda yüksek öncelikli görevler üsttedir', () => {
   const titles = screen.getAllByRole('heading', { level: 3 }).map(heading => heading.textContent);
   expect(titles).toEqual(['Yüksek iş', 'Orta iş', 'Düşük']);
 });
+
+test('arama panoyu daraltır, temizlenince tüm görevler döner', async () => {
+  const { user } = openBoard({}, { title: 'Tema ekle', priority: 'low' });
+  await user.type(screen.getByRole('searchbox', { name: 'Görevlerde ara' }), 'tema');
+
+  expect(screen.getByText('2 görevden 1 tanesi gösteriliyor')).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Çökmeyi düzelt' })).not.toBeInTheDocument();
+  expect(screen.getAllByText('Filtreye uyan görev yok.')).toHaveLength(2);
+
+  await user.click(screen.getByRole('button', { name: 'Filtreleri temizle' }));
+  expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(2);
+});
+
+test('filtre açıkken eklenen görev gizli kalmaz', async () => {
+  const { user } = openBoard({});
+  await user.type(screen.getByRole('searchbox', { name: 'Görevlerde ara' }), 'çökme');
+  await user.click(screen.getByRole('button', { name: 'Yeni görev' }));
+  await user.type(screen.getByLabelText('Başlık'), 'Tema ekle');
+  await user.type(screen.getByLabelText('Açıklama'), 'Koyu tema');
+  await user.click(screen.getByRole('button', { name: 'Ekle' }));
+
+  expect(screen.getByRole('heading', { name: 'Tema ekle' })).toBeInTheDocument();
+});

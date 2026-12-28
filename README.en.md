@@ -6,8 +6,30 @@ TaskFlow Panel is a task board for a mobile app team. Its task model matches the
 [TaskFlow API](https://github.com/ulascancmgl/backend-gelistirme-taskflow).
 It is the final project of the Web Development; JavaScript course.
 
-> Work in progress. The empty board view is ready; adding, listing, updating and deleting tasks and saving them to
-> LocalStorage come in the next stages.
+![Task board](docs/ekran-goruntuleri/01-gorev-listeleme.png)
+
+## Features
+
+- **Add:** title, description, priority, status and assignee; invalid fields are shown in the form
+- **List:** three columns by status, high priority first in each
+- **Update:** every field from the form, status directly on the card
+- **Delete:** with a confirmation dialog
+- **Search and filter:** search that ignores Turkish character differences, priority filter
+- **LocalStorage:** tasks are kept in the browser and synced between open tabs
+- **Phone and keyboard use:** single column on narrow screens, fully usable by keyboard
+
+Data stays in the browser you use; there is no server or user account, and the app does not connect to the API.
+The interface is in Turkish.
+
+## Screenshots
+
+| Add | Update |
+|---|---|
+| ![Add a task](docs/ekran-goruntuleri/02-gorev-ekleme.png) | ![Update a task](docs/ekran-goruntuleri/03-gorev-guncelleme.png) |
+
+| Delete | Search |
+|---|---|
+| ![Delete a task](docs/ekran-goruntuleri/04-gorev-silme.png) | ![Search](docs/ekran-goruntuleri/05-arama.png) |
 
 ## Setup
 
@@ -35,6 +57,9 @@ The app opens at `http://localhost:5173`.
 |---|---|
 | `src/components` | Reusable UI parts |
 | `src/pages` | Pages |
+| `src/hooks` | Connects React to the task store |
+| `src/services` | Reads and writes LocalStorage |
+| `src/utils` | Validation, sorting and search |
 | `src/interfaces` | Task model (JSDoc types and constants) |
 
 **Built with:** React, Vite, Tailwind CSS

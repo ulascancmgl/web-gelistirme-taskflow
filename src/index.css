@@ -7,3 +7,7 @@
   --color-muted: #9aaba1;
   --color-brand: #22c55e;
 }
+
+:root {
+  color-scheme: dark;
+}
