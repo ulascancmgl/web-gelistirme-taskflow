@@ -10,6 +10,8 @@ TaskFlow Panel, mobil uygulama geliştiren bir ekibin görev panosudur. Görev m
 [TaskFlow API](https://github.com/ulascancmgl/backend-gelistirme-taskflow) ile uyumludur.
 Web Geliştirme; JavaScript eğitiminin bitirme projesidir.
 
+**Canlı uygulama:** https://ulascancmgl.github.io/web-gelistirme-taskflow/
+
 ![Görev panosu](docs/ekran-goruntuleri/01-gorev-listeleme.png)
 
 ## Özellikler
@@ -64,5 +66,15 @@ Uygulama `http://localhost:5173` adresinde açılır.
 | `src/services` | LocalStorage'a okuma ve yazma |
 | `src/utils` | Doğrulama, sıralama ve arama |
 | `src/interfaces` | Görev modeli (JSDoc tipleri ve sabitler) |
+
+## Yayın
+
+Uygulama GitHub Pages üzerinde yayındadır. `main` dalına gönderilen her değişiklik, testler geçerse otomatik yayınlanır.
+
+Yayın için önce Netlify denendi. Ancak Netlify hesabı, giriş sırasında "Your account has been suspended" mesajıyla
+askıya alınmış göründüğü için (28.12.2026) yönergedeki "Netlify veya muadili" seçeneğine uygun olarak GitHub Pages
+kullanıldı.
+
+<img src="docs/yayin/netlify-hesap-askida.png" alt="Netlify ekranı: Your account has been suspended. Please contact support for assistance." width="360">
 
 **Teknolojiler:** React, Vite, Tailwind CSS

@@ -6,6 +6,8 @@ TaskFlow Panel is a task board for a mobile app team. Its task model matches the
 [TaskFlow API](https://github.com/ulascancmgl/backend-gelistirme-taskflow).
 It is the final project of the Web Development; JavaScript course.
 
+**Live app:** https://ulascancmgl.github.io/web-gelistirme-taskflow/
+
 ![Task board](docs/ekran-goruntuleri/01-gorev-listeleme.png)
 
 ## Features
@@ -61,5 +63,14 @@ The app opens at `http://localhost:5173`.
 | `src/services` | Reads and writes LocalStorage |
 | `src/utils` | Validation, sorting and search |
 | `src/interfaces` | Task model (JSDoc types and constants) |
+
+## Deployment
+
+The app is live on GitHub Pages. Every push to `main` is published automatically once the tests pass.
+
+Netlify was tried first. Its login showed the account as suspended ("Your account has been suspended", 28 December
+2026), so GitHub Pages is used instead; the course guideline allows "Netlify or an equivalent".
+
+<img src="docs/yayin/netlify-hesap-askida.png" alt="Netlify screen: Your account has been suspended. Please contact support for assistance." width="360">
 
 **Built with:** React, Vite, Tailwind CSS
